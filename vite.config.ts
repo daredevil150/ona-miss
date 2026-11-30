@@ -5,26 +5,29 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  let buildOutputDir = path.resolve(__dirname, 'dist');
+
   return {
     base: process.env.VITE_BASE_PATH || '/',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into the configured build output so stored image
+      // paths such as "/src/assets/images/..." continue to resolve.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
+        configResolved(config) {
+          buildOutputDir = config.build.outDir;
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          const outputAssets = path.resolve(buildOutputDir, 'src/assets');
+          if (fs.existsSync(buildOutputDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, outputAssets, {recursive: true, force: true});
           }
         },
       },

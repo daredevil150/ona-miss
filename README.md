@@ -20,9 +20,16 @@ Open `http://localhost:3000`.
 
 ## Deploying to GitHub Pages
 
-1. Push this repository to GitHub with `main` as the deployment branch.
-2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to `main` (or manually run the **Deploy to GitHub Pages** workflow under **Actions**). The workflow installs the locked dependencies, builds the static site, and publishes it.
+1. Install dependencies and publish the static build to the `gh-pages` branch:
+
+   ```bash
+   npm ci
+   npm run deploy:gh-pages
+   ```
+
+   This builds the site in `dist/` and publishes its contents to the root of `gh-pages`.
+2. In the repository, open **Settings → Pages**. Set **Build and deployment → Source** to **Deploy from a branch**, then select `gh-pages` and `/(root)`.
+3. Run `npm run deploy:gh-pages` again whenever you update the site.
 
 GitHub Pages hosts only the frontend. Accounts, bookings, and Administrator Studio edits in this static version are stored in the individual visitor's browser; they are not sent to Miss Ona, shared across visitors, or backed up. Do not use the Pages deployment to collect real customer data. For shared bookings and persistent administration, deploy the Node.js server instead.
 
