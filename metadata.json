@@ -1,0 +1,6 @@
+{
+  "name": "Miss Ona Cooking Services",
+  "description": "Luxury private home cooking, personal chef services, and bespoke event catering for weddings, private dinners, corporate events, and celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
